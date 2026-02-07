@@ -4,7 +4,7 @@ class CmdFinder < Formula
   desc "Track, search, and browse your shell command history"
   homepage "https://github.com/surebalu/cmd-finder"
   url "https://github.com/surebalu/cmd-finder/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "PLACEHOLDER_SHA256"
+  sha256 "48ae023d861b139e93d1fa9fce0a1cd2982c541f7b684d029c02bcd135f6c268"
   license "Unlicense"
 
   depends_on "python@3.12"
