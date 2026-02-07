@@ -1,0 +1,143 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    COMMAND FINDER - QUICK REFERENCE                          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 THE THREE COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cfi <search>         ← USE THIS! Simple, reliable, always works
+  cf  <search>         ← Fancy TUI (may hang in Cursor terminal)
+  cfs <search>         ← Just shows results (no interaction)
+
+
+💡 MOST COMMON USAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cfi                  # Show recent commands
+  cfi docker           # Search for docker commands
+  cfi git              # Search for git commands
+  cfi "npm run"        # Search for exact phrase
+
+
+🎯 HOW IT WORKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. You run: cfi docker
+  2. You see a numbered list of docker commands
+  3. You type a number (e.g., 3)
+  4. That command appears in your terminal
+  5. You press Enter to run it (or edit it first!)
+
+
+📖 EXAMPLE SESSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  $ cfi docker
+
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║                      COMMAND FINDER                              ║
+  ╚══════════════════════════════════════════════════════════════════╝
+
+  🔍 Search: 'docker'
+  📊 Found 3 matching commands
+
+    1. [01-27 10:23] docker ps -a
+    2. [01-27 10:25] docker-compose up -d --build
+    3. [01-27 10:30] docker system prune -a
+
+  ──────────────────────────────────────────────────────────────────
+  💡 TIP: Type a number to insert that command into your terminal
+  ──────────────────────────────────────────────────────────────────
+
+  Enter number: 2
+
+  # Now "docker-compose up -d --build" appears in your terminal!
+
+
+🔍 SEARCH TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✓ Case insensitive:       cfi Docker  = cfi docker
+  ✓ Partial match:          cfi compose = finds "docker-compose"
+  ✓ Exact phrase:           cfi "git commit -m"
+  ✓ Tool-specific:          cfi kubectl / cfi terraform / cfi aws
+
+  → Search finds commands containing your text ANYWHERE
+  → More specific = fewer results
+
+
+🛠️ USEFUL COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  VIEW STATISTICS:
+    python3 cmd_stats.py --stats        # Overall stats
+    python3 cmd_stats.py --top 20       # Top 20 commands
+    python3 cmd_stats.py --all          # Full report
+
+  EXPORT HISTORY:
+    python3 cmd_stats.py --export commands.txt
+    python3 cmd_stats.py --export commands.csv --format csv
+
+  DATABASE INFO:
+    sqlite3 ~/.cmd-finder/history.db "SELECT COUNT(*) FROM commands;"
+    ls -lh ~/.cmd-finder/history.db
+
+
+🚨 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  PROBLEM: "cfi: command not found"
+  FIX:     source ~/.zshrc
+
+  PROBLEM: "Can't open file cf_simple.py"
+  FIX:     exec zsh        (restart shell)
+
+  PROBLEM: "cf hangs terminal"
+  FIX:     Use cfi instead (works everywhere)
+
+  PROBLEM: "Too many search results"
+  FIX:     Be more specific: cfi "docker-compose up"
+
+
+🔐 PRIVACY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Commands starting with SPACE are NOT tracked:
+
+    $ echo "public"       ← Tracked
+    $  echo "secret"      ← NOT tracked (leading space)
+
+
+💾 DATA STORAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Database:     ~/.cmd-finder/history.db
+  Backup:       cp ~/.cmd-finder/history.db ~/backup/
+  Reset:        rm -rf ~/.cmd-finder/   (will recreate on next command)
+
+
+⚡ QUICK TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✓ Works from ANY directory
+  ✓ Searches ALL your command history
+  ✓ Commands don't execute automatically (you can edit first)
+  ✓ Press Enter with no number to cancel
+  ✓ All terminals share the same history
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  README.md           - Full documentation
+  QUICKSTART.md       - 2-minute setup guide
+  USAGE_GUIDE.md      - Detailed examples
+  TROUBLESHOOTING.md  - Fix common issues
+  FINAL_SETUP.md      - Path configuration help
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+            REMEMBER: Just use "cfi" for everything! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
